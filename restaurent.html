@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie's Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf3;
+    color: #333;
+}
+
+header {
+    background: #4a1710;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffb347;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ffb347;
+}
+
+.hero {
+    height: 450px;
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.5)
+    ),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
+    center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #ff8c42;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d95700;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #8b2e16;
+    margin-bottom: 35px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.about img {
+    width: 45%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-text {
+    flex: 1;
+    line-height: 1.8;
+}
+
+.about-text h2 {
+    color: #8b2e16;
+    margin-bottom: 15px;
+}
+
+.menu {
+    background: #fff0dc;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 10px #0002;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    color: #8b2e16;
+    margin: 15px;
+}
+
+.food-card p {
+    padding: 0 15px;
+    line-height: 1.5;
+}
+
+.price {
+    color: #e65c00;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.special {
+    background: #fffaf3;
+}
+
+.special-box {
+    background: #4a1710;
+    color: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.special-box h2 {
+    color: #ffb347;
+    margin-bottom: 15px;
+}
+
+.special-box p {
+    line-height: 1.8;
+}
+
+.contact {
+    background: #fff0dc;
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+    font-size: 18px;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.contact textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+footer {
+    background: #4a1710;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Foodie's</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to Foodie's Restaurant</h1>
+    <p>Delicious Food, Beautiful Moments!</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"
+        alt="Restaurant">
+
+        <div class="about-text">
+            <h2>Welcome to Our Restaurant</h2>
+
+            <p>
+                Foodie's Restaurant provides delicious and
+                fresh food for everyone. We prepare our dishes
+                with quality ingredients and love.
+                Our restaurant offers a friendly atmosphere,
+                excellent service and tasty meals.
+                Visit us with your family and friends
+                to enjoy wonderful food.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="menu" id="menu">
+    <h2 class="section-title">Our Food Menu</h2>
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+            alt="Burger">
+            <h3>Cheese Burger</h3>
+            <p>Fresh and tasty cheese burger.</p>
+            <div class="price">₹150</div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351"
+            alt="Sushi">
+            <h3>Special Sushi</h3>
+            <p>Delicious and freshly prepared sushi.</p>
+            <div class="price">₹250</div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"
+            alt="Pizza">
+            <h3>Italian Pizza</h3>
+            <p>Hot pizza with cheese and vegetables.</p>
+            <div class="price">₹200</div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591"
+            alt="Pizza">
+            <h3>Veg Pizza</h3>
+            <p>Fresh vegetable pizza with cheese.</p>
+            <div class="price">₹180</div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"
+            alt="Salad">
+            <h3>Healthy Salad</h3>
+            <p>Fresh and healthy vegetable salad.</p>
+            <div class="price">₹120</div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb"
+            alt="Ice Cream">
+            <h3>Ice Cream</h3>
+            <p>Sweet and delicious ice cream.</p>
+            <div class="price">₹100</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="special">
+    <div class="special-box">
+        <h2>Today's Special Offer!</h2>
+        <p>
+            Enjoy your favourite food with your family.
+            Get 20% discount on selected food items.
+        </p>
+        <br>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <p>Address: Vijayawada, Andhra Pradesh</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Email: nithyafoodies@gmail.com</p>
+
+    
+</section>
+
+<footer>
+    <p>© 2026 Foodie's Restaurant. All Rights Reserved.</p>
+    <p>Made with Love for Food Lovers!</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener(
+    "submit", function(event) {
+        event.preventDefault();
+        alert("Thank you! Your message has been submitted.");
+        this.reset();
+    }
+);
+</script>
+
+</body>
+</html>
